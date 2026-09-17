@@ -60,16 +60,20 @@ Per-NPC table and chance values live on actor flags or in the compendium loot co
 
 - Generator is the manual tool. Manager and Drops prepare automatic rewards for combat end.
 - **Give** adds the claim to Session Recap when tracking accepts that log entry.
-- Generated relics can receive matching Crawler effects when their text matches a catalogued power.
+- Generated relics get the same effects, properties and on-hit statuses as a forged relic when their text matches a catalogued power.
 - If **Loot Drops** is off, assigned tables do nothing at combat end.
 
 ---
 
 ## Relic Forge
 
+> Contributor notes for the relic runtime: [developer reference](https://github.com/DimitroffVodka/vagabond-crawler/blob/main/docs/dev/crafting-loot.md).
+
 Relic Forge adds powers to a weapon, armor, trinket, or other equipment. The left column browses the 11 power categories. The middle holds the base item and any input required by a power, such as a creature type for Bane. The right column lists the selected powers and their displayed costs.
 
 Forging can rename the item, add properties, stamp Crawler metadata, and create transfer Active Effects. Effects marked **when equipped** stay inactive while the relic is in a backpack.
+
+Status powers ride the system's rules: Bravery, Clarity and Repulsing give Favor on the save, Burning puts Burning on the weapon's hit, and the cursed Anger, Cowardice and Gullibility make the save fail. Resistance halves damage of its type, Protection gives Favor on saves vs its Being type, and Doom caps chat-card healing at 1 per die. Sense and light powers change the wearer's token (darkvision, detection modes, emitted light or darkness) while equipped. Activated powers (Blast, Precision, After-Image, Wish, Store Spell) are on the relic's right-click menu and reset on a Rest; Benediction saves the wearer at 1 HP once a week on its own. Movement and communication powers are left to the GM.
 
 ### Forge a relic
 
@@ -179,7 +183,7 @@ Player requests go through the connected GM client and successful trades are wri
 
 ### Inventory system
 
-Crawler adjusts how Vagabond inventory stacks and counts items. New items with the same name and type can merge into one quantity unless the caller uses `skipStack`. Stacks larger than one receive quantity badges. Slot counting differs from the base system on one axis only — quantity. Vagabond charges an item its slot cost once and never reads quantity, so two torches use one slot; Crawler charges a stack of N `baseSlots × N`, so two torches use two. Everything else matches the system: zero-slot items are free, items stowed inside a container cost nothing because the container's own slots cover them, and slot cost comes from the item's `baseSlots` rather than its name — a core `Candle` is free, an alchemical `Candle, Basic` costs one. Items marked `trueZeroSlot` ("Weightless") never add slots at any quantity.
+Crawler adjusts how Vagabond inventory stacks and counts items. New items with the same name and type can merge into one quantity unless the caller uses `skipStack`. Stacks larger than one receive quantity badges. A stack of N costs `baseSlots × N`, so two torches use two slots. Vagabond 5.38+ counts stacks itself (and pools zero-slot items, 10 per slot), and Crawler uses its number; on older systems Crawler adds the stack multiplier and zero-slot items are free. Items stowed inside a container cost nothing because the container's own slots cover them, and slot cost comes from the item's `baseSlots` rather than its name — a core `Candle` is free, an alchemical `Candle, Basic` costs one. Items marked `trueZeroSlot` ("Weightless") cost their slot value once at any quantity and never join the zero-slot pool. Converted alchemy Materials cost 1 slot per 1g or part of one.
 
 ### Party Inventory
 
